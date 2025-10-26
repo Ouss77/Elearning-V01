@@ -1,11 +1,15 @@
-import dynamic from "next/dynamic";
+
+import dynamicImport from "next/dynamic";
+
 import type { ComponentType } from "react";
 import { requireAuth } from "@/lib/auth/auth";
 import { getTeacherStudents } from "@/lib/db/queries";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
+
+export const dynamic = "force-dynamic";
 // Dynamically load the StudentProgress component as a client component
-const StudentProgress = dynamic<{
+const StudentProgress = dynamicImport<{
   students: any[];
   teacherId: number;
 }>(

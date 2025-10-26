@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { requireAuth } from "@/lib/auth/auth";
 import { getTeacherProjectSubmissions } from "@/lib/db/queries";
 import { ProjectSubmissions } from "@/components/teacher/project-submissions";

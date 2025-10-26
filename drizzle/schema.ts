@@ -94,8 +94,19 @@ export const enrollments = pgTable("enrollments", {
   updatedAt: timestamp("updated_at").defaultNow().notNull()
 })
 
+// Quiz Attempts table
+export const quizAttempts = pgTable("quiz_attempts", {
+  id: serial("id").primaryKey(),
+  studentId: integer("student_id").references(() => users.id).notNull(),
+  quizId: integer("quiz_id").references(() => contentItems.id).notNull(),
+  answers: jsonb("answers").notNull().default({}),
+  score: integer("score").notNull().default(0),
+  passed: boolean("passed").notNull().default(false),
+  attemptedAt: timestamp("attempted_at").defaultNow().notNull(),
+});
+
 // Note: Quizzes are now handled as content_items with contentType="quiz"
-// Quiz attempts are tracked in content_item_attempts table
+// Quiz attempts are tracked in quiz_attempts table
 
 // Final Projects table
 export const finalProjects = pgTable("final_projects", {

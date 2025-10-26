@@ -5,6 +5,8 @@ import { db } from "@/lib/db";
 import { quizAttempts, contentItems } from "@/drizzle/schema";
 import { eq, and, desc } from "drizzle-orm";
 
+export const dynamic = "force-dynamic";
+
 export default async function CheckpointsPage() {
   const user = await requireAuth(["student"]);
 

@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { getCurrentUser } from "@/lib/auth/auth"
 import { SubAdminDashboard } from "@/components/sub-admin/sub-admin-dashboard"
 

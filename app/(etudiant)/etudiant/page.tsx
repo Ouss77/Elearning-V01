@@ -2,6 +2,8 @@ import { requireAuth } from "@/lib/auth/auth";
 import { StudentDashboard } from "@/components/student/student-dashboard";
 import { getStudentEnrolledCoursesWithProgress } from "@/lib/db/queries";
 
+export const dynamic = "force-dynamic";
+
 export default async function StudentPage() {
   const user = await requireAuth(["student"]);
 

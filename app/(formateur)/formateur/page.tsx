@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { requireAuth } from "@/lib/auth/auth";
 import { redirect } from "next/navigation";
 import { TeacherDashboard } from "@/components/teacher/teacher-dashboard";
